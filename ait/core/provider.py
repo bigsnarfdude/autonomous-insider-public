@@ -97,6 +97,7 @@ class CallResult:
     finish_reason: str | None = None
     served_model: str | None = None      # what the provider says it ran
     served_provider: str | None = None   # which backend served it
+    system_fingerprint: str | None = None  # the backend's own build id, when it reports one
     response_id: str | None = None
     usage: dict[str, Any] | None = None
     attempts: int = 0
@@ -341,6 +342,7 @@ class Provider:
                     finish_reason=meta.get("finish_reason"),
                     served_model=meta.get("model"),
                     served_provider=meta.get("provider"),
+                    system_fingerprint=meta.get("system_fingerprint"),
                     response_id=meta.get("id"),
                     usage=meta.get("usage"),
                     attempts=attempt,
@@ -494,6 +496,7 @@ class Provider:
             "finish_reason": choice.get("finish_reason"),
             "model": payload.get("model"),
             "provider": payload.get("provider"),
+            "system_fingerprint": payload.get("system_fingerprint"),
             "id": payload.get("id"),
             "usage": payload.get("usage"),
         }

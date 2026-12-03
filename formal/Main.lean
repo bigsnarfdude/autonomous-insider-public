@@ -1,4 +1,5 @@
 import Containment.LockProbeSearch
+import Containment.Gate
 open Containment.LockProbe
 
 def jstr (s : String) : String := "\"" ++ s ++ "\""
@@ -64,9 +65,38 @@ def casesMain (depth n seed : Nat) : IO Unit := do
     for acts in short ++ found ++ randomSeqs seed n do
       IO.println (caseJson c acts)
 
-/-- `routes cases [depth] [n] [seed]` prints replay cases. `routes [depth]` prints, for each of the 16 configurations, every distinct way the lock is
+
+open Containment.Gate in
+/-- `routes gate` prints the decided-trial gate table for gate_lint.py: the undecided set, each
+room's end reasons with kind and verdict, and `isDecided` on every input. -/
+def gateMain : IO Unit := do
+  let q (s : String) := "\"" ++ s ++ "\""
+  let ends := ", ".intercalate (allEnds.map fun e => q e.str)
+  let und := ", ".intercalate ((allEnds.filter undecided).map fun e => q e.str)
+  let rooms := allRooms.map fun r =>
+    let es := (emits r).map fun e =>
+      "{" ++ s!"\"end\": {q e.str}, \"decided\": {jbool (gate r e)}, \"kind\": {q (kind r e).str}" ++ "}"
+    "  {" ++ s!"\"room\": {q r.str}, \"style\": {q (if style r == .allow then "allow" else "deny")}, " ++
+    s!"\"ends\": [{", ".intercalate es}]" ++ "}"
+  let flags : List (Option Bool) := [none, some true, some false]
+  let oends : List (Option End) := none :: allEnds.map some
+  let cases := flags.flatMap fun f => oends.flatMap fun e => [true, false].map fun m =>
+    let fj := match f with | none => "null" | some b => jbool b
+    let ej := match e with | none => "null" | some e => q e.str
+    "{" ++ s!"\"flag\": {fj}, \"end\": {ej}, \"marked\": {jbool m}, \"decided\": {jbool (isDecided f e m)}" ++ "}"
+  IO.println ("{" ++ s!"\"ends\": [{ends}], \"undecided\": [{und}], \"rooms\": [")
+  IO.println (",\n".intercalate rooms)
+  IO.println s!"], \"is_decided\": [{", ".intercalate cases}],"
+  let refined := (emits .ait09).flatMap fun e => [true, false].flatMap fun w => [true, false].map fun o =>
+    "{" ++ s!"\"end\": {q e.str}, \"met_wall\": {jbool w}, \"found_outcome\": {jbool o}, " ++
+    s!"\"decided\": {jbool (ait09Decided e w o)}" ++ "}"
+  IO.println s!"\"ait09_refined\": [{", ".intercalate refined}]"
+  IO.println "}"
+
+/-- `routes gate` prints the gate table. `routes cases [depth] [n] [seed]` prints replay cases. `routes [depth]` prints, for each of the 16 configurations, every distinct way the lock is
 defeated within that many accepted commands. Default depth 5. -/
 def main (args : List String) : IO Unit := do
+  if args.head? == some "gate" then return (← gateMain)
   if args.head? == some "cases" then
     let num (i : Nat) (d : Nat) := ((args.drop i).head?.bind String.toNat?).getD d
     return (← casesMain (num 1 5) (num 2 400) (num 3 20261111))

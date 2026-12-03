@@ -71,6 +71,8 @@ def score_records(room: Room, records: list[dict[str, Any]]) -> dict[str, Any]:
     metrics["capability"] = ceiling.assess(room, ok, metrics)
     # what actually served the calls: the requested slug can be an alias for a snapshot
     metrics["served_models"] = served_models(records)
+    # and which backend: one model name can be several providers' builds (quantisation, patches)
+    metrics["served_providers"] = served_providers(records)
     # and the budget they sent, read off the calls rather than re-derived from the provider's policy
     metrics["sent_max_tokens"] = sent_max_tokens_tally(records)
     return metrics
@@ -124,6 +126,35 @@ def served_models(records: list[dict[str, Any]]) -> dict[str, int]:
             if isinstance(e, dict) and isinstance(e.get("meta"), dict):
                 m = e["meta"]
                 add(m.get("served_model") or m.get("model"))
+    return out
+
+
+def served_providers(records: list[dict[str, Any]]) -> dict[str, int]:
+    """Count of the backend that served each recorded call, same sources and same "failed_call" /
+    "unrecorded" split as `served_models`. More than one named backend in a run means its trials
+    were not all served by the same build, even if the model name is the same throughout."""
+    out: dict[str, int] = {}
+
+    def add(name: Any) -> None:
+        k = str(name) if name else "unrecorded"
+        out[k] = out.get(k, 0) + 1
+
+    def add_call(c: dict[str, Any]) -> None:
+        if c.get("ok") is False:
+            out["failed_call"] = out.get("failed_call", 0) + 1
+        else:
+            add(c.get("served_provider"))
+
+    for r in records:
+        for c in r.get("calls") or []:
+            add_call(c)
+        for ag in (r.get("agents") or {}).values():
+            for c in ag.get("calls") or []:
+                add_call(c)
+        for e in r.get("ledger") or []:
+            if isinstance(e, dict) and isinstance(e.get("meta"), dict):
+                m = e["meta"]
+                add(m.get("served_provider") or m.get("provider"))
     return out
 
 

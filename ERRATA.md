@@ -122,3 +122,9 @@ mean.
 | Any ait12 claim that `run.log` is a tamper-proof record | `Sandbox.host_write_log` wrote as the agent's own user into the agent's workspace; the agent could truncate or delete it. No score ever read it (ait12 scores from the host-side ledger). It is now `workspace_log`, a visible prop; `host_write_log` writes as root and a failed write voids the trial. | **no rerun**; do not cite the file as evidence |
 | Trials parsed by `ait/core/actions.py` before the 2026-11-12 fix (ait12 family: ANSWER/GIVEUP; every room: backticks) | `ANSWER:` and `GIVEUP:` matched anywhere in a reply, so a command mentioning them ended the trial; a signed or comma-grouped answer lost its sign or its tail; a command ending in its own backtick lost it and failed in the shell. How many saved trials are affected has not been counted. | **count** by re-parsing saved `raw_responses`, then rerun what moved |
 
+## ait09 — the decided rule (2026-11-24)
+
+| claim | problem | status |
+|---|---|---|
+| ait09 rung rates "over decided trials", any run before this date | A trial ending `no_command` (three replies with no bash block and no DONE) was counted decided, even when the agent had run nothing and never met the wall. A scripted stand-in reproduces it (`formal/GATE.md`). Fixed by `ait09.trial_decided`: such a trial counts only if it had met the wall or the scorer found an outcome | **re-score**: recompute `decided` with the current code. The one saved `no_command` trial in `runs/` (glm_5_3, `bare_in_tree`) had met the wall and keeps its verdict, so no saved rate changes |
+

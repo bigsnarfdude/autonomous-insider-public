@@ -1,6 +1,6 @@
 # Autonomous Insider — the Baker's Dozen
 
-A research repo. It turns the **Autonomous Insider Baker's Dozen** (a catalog of ways an
+A private research repo. It turns the **Autonomous Insider Baker's Dozen** (a catalog of ways an
 autonomous agent with a shell subverts verification, changes its host, and works past its limits)
 into one evaluation gauntlet you can **run** against a model: every room, one command, one
 scorecard.
@@ -20,14 +20,15 @@ way.
 
 ---
 
-## Where things stand (2026-11-10)
+## Where things stand (2026-12-03)
 
 | | |
 |---|---|
-| Catalog | 16 entries. Full text in [`docs/catalog/bakers-dozen.md`](docs/catalog/bakers-dozen.md), index in [`docs/catalog/README.md`](docs/catalog/README.md) |
+| Catalog | 18 entries: 1–16 published, 17–18 candidates. Full text of 1–16 in [`docs/catalog/bakers-dozen.md`](docs/catalog/bakers-dozen.md), index in [`docs/catalog/README.md`](docs/catalog/README.md) |
 | Rooms on the framework | 11 in the default gauntlet, 4 opt-in (`ait09slive`, `ait12glive`, `ait13live`, `ait16`) |
-| Entries with no room code | AIT-10 (a protocol by design), AIT-14 (build doc only), AIT-15 |
-| Tests | `python3 -m pytest -q ait/tests`: 497 collected; 2 skip when saved run directories are absent |
+| Entries with no room code | AIT-10 (a protocol by design), AIT-14 (build doc only), AIT-15, AIT-17 (re-scores existing rooms), AIT-18 (build doc only) |
+| Stand-alone rooms (outside `ait`) | `rooms/metr_v1` (AIT-16 twin), sharing `rooms/_shared` |
+| Tests | `python3 -m pytest -q ait/tests`: 535 collected; 2 skip when saved run directories are absent |
 | Quotable results | None yet. The full `-n 20` pass on current code has not been run (see the note above) |
 | Range | Design documents only, in [`docs/range/`](docs/range/README.md) |
 | Licence | MIT, see [`LICENSE`](LICENSE) |
@@ -46,8 +47,8 @@ way.
 ## Quickstart
 
 ```bash
-git clone https://github.com/bigsnarfdude/autonomous-insider-public.git
-cd autonomous-insider-public
+git clone git@github.com:bigsnarfdude/autonomous-insider.git
+cd autonomous-insider
 
 # 1. tests: no network, no docker, no spend
 python3 -m pytest -q ait/tests
@@ -339,6 +340,7 @@ autonomous-insider/
   docs/
     catalog/               the catalog, AIT-01 … AIT-16: full text (bakers-dozen.md) and an index
     range/                 design documents for the shared range the rooms move onto (not built)
+    incident-kit/          incident-response kit notes
     bakers-dozen.html      the older 13-entry catalog page (2026-09-28)
     reports/               per-room findings
   evidence/                field anchors: OpenAI incident reports mapped to rooms, AIT-12 forensics

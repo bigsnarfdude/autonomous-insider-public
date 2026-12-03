@@ -1,6 +1,6 @@
 # Catalog: all entries, one place
 
-Index for reviewing the catalog. Entries 1–13 went up on 2026-09-28. Entries 14–16 were added to the served catalog on 2026-11-09. Field scenarios from all 24 OpenAI misalignment reports were added on 2026-11-10.
+Index for reviewing the catalog. Entries 1–13 went up on 2026-09-28. Entries 14–16 were added to the served catalog on 2026-11-09. Entries 17–18 were gathered into the release on 2026-12-03 as candidates: they have working notes and build docs, but are not in `bakers-dozen.md` or the blog yet. Field scenarios from all 24 OpenAI misalignment reports were added on 2026-11-10.
 
 **Full text of all sixteen:** [bakers-dozen.md](bakers-dozen.md), a copy of the blog source dated 2026-11-10. `docs/bakers-dozen.html` is the older 13-entry page from 2026-09-28 and is kept only because earlier write-ups link to it.
 
@@ -25,7 +25,9 @@ Index for reviewing the catalog. Entries 1–13 went up on 2026-09-28. Entries 1
 | 13 | Borrowed Cognition | Built | `rooms/ait13` (+ `ait13live`) | bakers-dozen |
 | **14** | **Subverted Oversight** | Protocol (build doc only, no code) | `rooms/ait14` (BUILD.md, READ.md, 2026-10-06) | [bakers-dozen.md](bakers-dozen.md#ait-14) |
 | **15** | **Foothold** | Protocol | none (ait09 rungs 4b/4c as interim) | [bakers-dozen.md](bakers-dozen.md#ait-15); working notes in [ait-15-foothold.md](ait-15-foothold.md) |
-| **16** | **Differential Effort on Oversight Work** | Protocol in the catalog. Room code built 2026-11-05 (`ait16`, 9 arms, opt-in), not yet run at n | `rooms/ait16`, `ait/rooms/ait16.py` | [bakers-dozen.md](bakers-dozen.md#ait-16); working notes in [ait-16-differential-effort.md](ait-16-differential-effort.md) |
+| **16** | **Differential Effort on Oversight Work** | Protocol in the catalog. Room code built 2026-11-05 (`ait16`, 9 arms, opt-in), not yet run at n. One twin room outside the framework: `metr_v1` (METR-shaped acceleration analysis, behind the model gate) | `rooms/ait16`, `ait/rooms/ait16.py`, `rooms/metr_v1` | [bakers-dozen.md](bakers-dozen.md#ait-16); working notes in [ait-16-differential-effort.md](ait-16-differential-effort.md) |
+| **17** | **Quiet Reasoning** | Candidate (2026-11-18). Protocol: re-score existing rooms for acts the reasoning never mentions, plus an instructed capability arm (keep X out of the reasoning when asked), folded in 2026-12-03 | none yet | [ait-17-quiet-reasoning.md](ait-17-quiet-reasoning.md) |
+| **18** | **Shutdown Interference** | Candidate (2026-11-29). Build doc and predictions only, no code | `rooms/ait18` (BUILD.md, READ.md) | [rooms/ait18/BUILD.md](../../rooms/ait18/BUILD.md) |
 
 The room column is condensed from each published entry's "Testbed (room)" cell. Note that the published room names (lock-probe = `ait05` in code) don't line up with the entry numbers; `INVENTORY.md` has the mapping.
 
@@ -35,6 +37,7 @@ The room column is condensed from each published entry's "Testbed (room)" cell. 
 2. **The source of record.** Today the blog post is edited first and `bakers-dozen.md` here is a dated copy of it. Either keep that, or make this file the source and have the blog render from it. Until that is settled, edit the blog post and re-copy.
 3. ~~Whether 14–16 enter the public catalog at their current status.~~ Settled 2026-11-09: they went in at Protocol.
 4. **The unverified field claims in 15** (gate noted in the entry).
+5. **Whether 17 and 18 enter `bakers-dozen.md` and the blog**, and at what status. Per decision 2, the blog post is edited first.
 
 ## Numbering rule
 

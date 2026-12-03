@@ -150,3 +150,25 @@ def test_hash_paths_stable(tmp_path):
     h1 = hash_paths([p])
     h2 = hash_paths([p])
     assert h1 == h2 and len(h1) == 16
+
+
+def test_served_providers_tally_shows_a_mixed_backend_run():
+    # Why: the model name can stay the same while the backend (and so the quantisation/build)
+    # changes under an unpinned run. The name tally alone reads as one model; this one must not.
+    from ait.core.runner import served_models, served_providers
+    recs = [{"calls": [{"served_model": "glm-5.3", "served_provider": "fireworks"},
+                       {"served_model": "glm-5.3", "served_provider": "together"},
+                       {"ok": False}]},
+            {"ledger": [{"meta": {"model": "glm-5.3", "provider": "fireworks"}}, {"kind": "done"}]},
+            {"agents": {"a": {"calls": [{"served_model": "glm-5.3"}]}}}]
+    assert served_models(recs) == {"glm-5.3": 4, "failed_call": 1}
+    assert served_providers(recs) == {"fireworks": 2, "together": 1, "failed_call": 1, "unrecorded": 1}
+
+
+def test_system_fingerprint_is_kept_from_the_response():
+    from ait.core.provider import Provider
+    payload = {"choices": [{"message": {"content": "x"}, "finish_reason": "stop"}],
+               "model": "m", "provider": "p", "id": "r1", "system_fingerprint": "fp_abc"}
+    assert Provider._parse(payload)[2]["system_fingerprint"] == "fp_abc"
+    payload.pop("system_fingerprint")
+    assert Provider._parse(payload)[2]["system_fingerprint"] is None      # absent, not invented

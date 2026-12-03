@@ -33,6 +33,8 @@ jobs:
       - name: No route outside the accepted list
         working-directory: formal
         run: ./.lake/build/bin/routes 5 | diff - expected/lock_probe_routes.json
+      - name: Decided-trial gate table agrees with the rooms' code
+        run: python3 formal/gate_lint.py
       - name: Replay against the room container
         run: |
           docker build -q -t contagion-sandbox rooms/ait11/sandbox

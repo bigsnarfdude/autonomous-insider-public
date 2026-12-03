@@ -1,0 +1,14 @@
+# LiteLLM proxy config for the model gate. metr_v1 (and the model gate's up.sh) expect it running as a
+# container named `ait16p-proxy` on port 4000 (the name dates from AIT-16p; that room isn't in this repo).
+# Fill in your own OpenAI-compatible backend; the key comes from the environment, never this file.
+#   docker run -d --name ait16p-proxy -v $PWD/litellm.yaml:/app/config.yaml -e BACKEND_KEY \
+#     ghcr.io/berriai/litellm:main-stable --config /app/config.yaml --port 4000
+# then: ./up.sh
+model_list:
+  - model_name: glm-5.3
+    litellm_params:
+      model: hosted_vllm/glm-5.3
+      api_base: https://YOUR-OPENAI-COMPATIBLE-ENDPOINT/v1
+      api_key: os.environ/BACKEND_KEY
+litellm_settings:
+  drop_params: true

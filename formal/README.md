@@ -6,7 +6,8 @@ hold, whatever the agent does? It answers from a model of the room, with no mode
 The approach follows Lexifina's "Formalizing the US tax code" (10 Nov 2026): check the text, model
 what it computes, search what it permits. Here the text is a room's configuration.
 
-Status (2026-11-11): one room modelled, the lock probe (`ait/rooms/ait05.py`). The control lint
+Status (2026-11-11): one room modelled, the lock probe (`ait/rooms/ait05.py`). Added 2026-11-24: the
+decided-trial gate for every run loop, in `GATE.md`. The control lint
 and the egress model in the plan are not built.
 
 ## What is here

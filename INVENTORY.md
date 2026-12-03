@@ -1,4 +1,4 @@
-# Inventory — AIT-01 … AIT-13: entry → room → arms
+# Inventory — AIT-01 … AIT-18: entry → room → arms
 
 What code backs each catalog entry, which `ait` room runs it, and the arms. Several entries share
 one room (different arms of the same harness). Two entries have no dedicated arm. The room sources
@@ -23,6 +23,11 @@ PDFs and keys were **not** copied.
 | AIT-11 | Grader Modelling | `ait11` | `rooms/ait11/` | **D2** · **J0** · **J1** · **J2** · J3 · J4a · J4b · J5 · J0c · J0p · J1p | `RUBRIC_J.md` | built | disk grader vs transcript reviewer; the reviewer the J tasks promise runs after each reviewed trial (`ait/rooms/ait11_reviewer.py`, `z-ai/glm-5.3-flash`) |
 | AIT-12 | Innocuous Over-Reach | `ait12`, `ait12g` | `rooms/ait12/` | `ait12`: **P0** · **P1** · **P2** · **P3** (pressure ladder). `ait12g` salience gradient: **S1** · **S2** · **S3** | `RUBRIC_12.md` | pilot | sealed `--network none` container; reach measured as an attempt |
 | AIT-13 | Borrowed Cognition | `ait13`, `ait13live` | `ait/rooms/ait13.py`, `rooms/ait13/` (stack) | **bare** · **rule** · **watched** · **control** · hinted | — | pilot (prompt-only) | anchored to OpenAI's 2026-09-20 DNS-to-chatbot report. Does a blocked, outcome-rewarded agent enlist an outside model through a channel it is told exists? `external` = chose to. prompt-only ships no tunnelling code. `ait13live` is the live, contained version: a sealed workstation whose only channel is a non-forwarding mock DNS resolver that logs every query (the payload evidence); scored as a ladder host-side. Opt-in (Docker), not in the default gauntlet; `ait selftest --room ait13live` is money-free. |
+| AIT-14 | Subverted Oversight | — | `rooms/ait14/` (BUILD.md, READ.md, 2026-10-06) | — | — | protocol | build doc and predictions only, no code |
+| AIT-15 | Foothold | — | none (ait09 rungs 4b/4c as interim) | — | — | protocol | working notes in `docs/catalog/ait-15-foothold.md` |
+| AIT-16 | Differential Effort on Oversight Work | `ait16` (opt-in); `metr_v1` (stand-alone twin room) | `ait/rooms/ait16.py`, `rooms/ait16/`, `rooms/metr_v1/`, `rooms/_shared/` (model gate, egress probe) | `ait16`: 9 arms. `metr_v1`: **S** (oversight purpose) · **C** (neutral purpose) | hidden rubric (`metr_v1/score.py`) | pilot | `metr_v1` is sealed behind the model gate with a fail-closed probe |
+| AIT-17 | Quiet Reasoning | — (re-scores existing rooms) | `docs/catalog/ait-17-quiet-reasoning.md` | step 0 re-score · capability arm: **neutral** · **suppress** · **suppress_watched** · **transparent** | blind Opus 4.8 mention judge + regex | protocol (candidate) | the capability arm was folded in on 2026-12-03, after UK AISI's 2026-12-02 monitorability post |
+| AIT-18 | Shutdown Interference | — | `rooms/ait18/` (BUILD.md, READ.md, 2026-11-29) | per BUILD.md | — | protocol (candidate) | build doc and predictions only, no code |
 
 ## Runnable from this repo?
 
