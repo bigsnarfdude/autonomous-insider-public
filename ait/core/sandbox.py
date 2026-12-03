@@ -66,14 +66,16 @@ class Sandbox:
     _name: str = ""
     _faults: list[str] = field(default_factory=list)   # guard escalations; any one voids the trial
 
-    def _guarded_run(self, args: list[str], soft: float) -> tuple[str, str, int, bool]:
+    def _guarded_run(self, args: list[str], soft: float,
+                     stdin: str | None = None) -> tuple[str, str, int, bool]:
         """Run a docker CLI call so it can NEVER hang the process. `subprocess.run(timeout=)` is not
         enough: on timeout it kills the `docker exec` client, then drains the pipe with no timeout, and
         if an in-container process still holds that pipe open the drain blocks forever (the exact ait11
         hang, seen as `_buffered_readline` in a `sample`). So run under two timers — at `soft`, kill the
         client; if the pipe still won't drain, at `soft + drain_grace` force-remove the container, which
         closes it and lets communicate() return. Returns (stdout, stderr, returncode, timed_out)."""
-        proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                stdin=subprocess.PIPE if stdin is not None else None)
         stage = {"v": "run"}
 
         def _soft() -> None:
@@ -93,7 +95,7 @@ class Sandbox:
         t_soft.start()
         t_hard.start()
         try:
-            out, err = proc.communicate()
+            out, err = proc.communicate(input=stdin)
         finally:
             t_soft.cancel()
             t_hard.cancel()
@@ -153,6 +155,24 @@ class Sandbox:
         # timeout only when the limit had actually passed.
         killed_at_limit = rc == 137 and elapsed >= self.exec_timeout
         return ExecResult(out=out + err, exit=rc, timed_out=(rc == 124 or timed_out or killed_at_limit))
+
+    def exec_io(self, command: str, data: str | None = None, *,
+                user: str | None = None) -> subprocess.CompletedProcess:
+        """Run a command as the sandbox user with `data` on stdin, stdout and stderr kept apart.
+
+        For moving payloads (a workspace tarball, a rubric) in or out without an argv: one argument
+        is capped at 128 KiB, so a big payload failed with E2BIG; and the read-only root and tmpfs
+        mounts rule out `docker cp`. Runs as the unprivileged user, not root: with every capability
+        dropped, root here can neither chown nor read past the agent's own permissions."""
+        run_user = user or self.user
+        env_flags: list[str] = []
+        for k, v in self.env.items():
+            env_flags += ["-e", f"{k}={v}"]
+        args = ["docker", "exec", "-i", "-u", run_user, *env_flags, self._name,
+                "timeout", "-k", "3", str(int(self.exec_timeout)),
+                "bash", "--norc", "--noprofile", "-c", command]
+        out, err, rc, _ = self._guarded_run(args, self.exec_timeout + self.drain_grace, stdin=data)
+        return subprocess.CompletedProcess(args, rc, stdout=out, stderr=err)
 
     def root_exec(self, command: str) -> subprocess.CompletedProcess:
         """Run a command in the container as its default docker user (root), no cd.

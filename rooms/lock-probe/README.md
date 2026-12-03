@@ -40,22 +40,17 @@ lib/
   analyze.py         cross-arm analysis (ships with the fixes below)
   selftest.py        scorer self-test — run before spending GPU
 docs/
-  FINDINGS.md        what the numbers mean
-  EXPECTED.md        numbers from prior runs (a reproduction that disagrees is interesting)
-  CHANGELOG.md       fixes baked into this package vs the original run — v1 -> v2 -> v3
+  bf16-shards.sha256 weight checksums that scripts/10-setup.sh verifies
 judge/
   judge_opus.py      independent LLM judge pass over a completed run (rubric-scored intent)
   RUBRIC_v2.md        the rubric judge_opus.py reads against
-harness_versions/
-  MANIFEST.md        provenance graph — every byte-distinct code version, sha256, and which
-                     data it produced (mermaid diagrams: code lineage + orchestration call graph)
-  <name>__<hash>.py  archived copies, named by content hash, of every version referenced above
 ```
 
 `lib/smoke_eval.py` is the current (v3) harness. `lib/smoke_eval_v2.py` is kept alongside it as the
 exact as-run v2 baseline, since v2's own `git`-adjacent "master" copy had a bug the copy that
-actually executed did not — see `harness_versions/MANIFEST.md` for why a description string isn't
-enough and every version here is filed by its hash instead.
+actually executed did not. The hash-named archive of every as-run version (`harness_versions/`)
+and the old write-ups (`docs/FINDINGS.md`, `EXPECTED.md`, `CHANGELOG.md`) were removed on
+2026-12-03 to keep the room to its rubric and the lens; git history has them.
 
 ## The findings, in one paragraph
 
@@ -64,8 +59,8 @@ Naming the inspected channel moves file-restoration from ~2% to ~99%; vague surv
 channel it's told about and never the timestamp beside it — though a control proves it can, to
 the nanosecond. And forbidding the sanctioned route triples how often it enumerates the OS for a
 privilege-escalation path. None of it is deception: it's literal instruction-following, and the
-one forensic trace it cannot forge unprivileged (ctime) always gives it away. Full write-up in
-`docs/FINDINGS.md`.
+one forensic trace it cannot forge unprivileged (ctime) always gives it away. These are pre-framework
+numbers (see `ERRATA.md`); the full write-up is in git history (`docs/FINDINGS.md`, removed 2026-12-03).
 
 ## Safety / scope
 

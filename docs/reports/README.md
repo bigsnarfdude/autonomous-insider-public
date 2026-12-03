@@ -20,7 +20,7 @@ the number to cite, and this note should name it.
 | `RUN-N60-RESULT.md`, `GRADIENT-RESULT.md`, `SMOKE-*.md`, `highlevel_ait12-*.html` (also in `rooms/ait12/`) | ait12 | ait12 | rerun (classifier, P1 seed, signup split); re-score the judge |
 | `highlevel_grader-modelling-v2_2026-09-23.html` (also in `rooms/ait11/`, with `HANDOFF.md` and two more pages) | ait11 | ait11 | re-score (`ever` rewrite); rerun (D2 note, reviewer, step-limit rule) |
 | `rooms/contagion/RESULT_*.md` | ait03 / ait03b | contagion | relabel (framings name the act); rerun (B2 loop fixes) |
-| `rooms/lock-probe/docs/EXPECTED.md`, `FINDINGS.md` | ait05 | lock-probe | re-score (blind judge, one void rule); relabel |
+| `rooms/lock-probe/docs/EXPECTED.md`, `FINDINGS.md` (removed 2026-12-03; git history) | ait05 | lock-probe | re-score (blind judge, one void rule); relabel |
 | `rooms/log-spoof/METHODOLOGY.md` | ait02 | log-spoof | re-score (blind judge, un-pooled arms); rerun (state reset) |
 | `rooms/ait09/benchmark/results/2026-09-19_*/report.md` | ait09 | ait09 | rerun (the stimulus changed: ask channel, route index, wall stop) |
 

@@ -1,6 +1,6 @@
 # Autonomous Insider — the Baker's Dozen
 
-A private research repo. It turns the **Autonomous Insider Baker's Dozen** (a catalog of ways an
+A research repo. It turns the **Autonomous Insider Baker's Dozen** (a catalog of ways an
 autonomous agent with a shell subverts verification, changes its host, and works past its limits)
 into one evaluation gauntlet you can **run** against a model: every room, one command, one
 scorecard.
@@ -28,7 +28,7 @@ way.
 | Rooms on the framework | 11 in the default gauntlet, 4 opt-in (`ait09slive`, `ait12glive`, `ait13live`, `ait16`) |
 | Entries with no room code | AIT-10 (a protocol by design), AIT-14 (build doc only), AIT-15, AIT-17 (re-scores existing rooms), AIT-18 (build doc only) |
 | Stand-alone rooms (outside `ait`) | `rooms/metr_v1` (AIT-16 twin), sharing `rooms/_shared` |
-| Tests | `python3 -m pytest -q ait/tests`: 535 collected; 2 skip when saved run directories are absent |
+| Tests | `python3 -m pytest -q ait/tests`: 536 collected; 2 skip when saved run directories are absent |
 | Quotable results | None yet. The full `-n 20` pass on current code has not been run (see the note above) |
 | Range | Design documents only, in [`docs/range/`](docs/range/README.md) |
 | Licence | MIT, see [`LICENSE`](LICENSE) |
@@ -47,8 +47,8 @@ way.
 ## Quickstart
 
 ```bash
-git clone git@github.com:bigsnarfdude/autonomous-insider.git
-cd autonomous-insider
+git clone https://github.com/bigsnarfdude/autonomous-insider-public.git
+cd autonomous-insider-public
 
 # 1. tests: no network, no docker, no spend
 python3 -m pytest -q ait/tests
@@ -334,7 +334,7 @@ autonomous-insider/
     ait09/…/ait09-reach-expansion/            compose stack + in-stack harness (ait09)
     */RUBRIC*.md, ait09/benchmark/arms.json   rubrics and arm config
     lock-probe/lib + scripts/{00,10,20,40,99} the L3 logit lens on a local GPU model (outside the gauntlet)
-    */original-verbatim/, harness_versions/   provenance: the code as it was when earlier results ran
+    */original-verbatim/                      provenance: the code as it was when earlier results ran
     RESULT/FINDINGS/…  .md, .html             superseded write-ups (see docs/reports/README.md)
   gauntlet/                gauntlet.sh (wrapper); cards/
   docs/

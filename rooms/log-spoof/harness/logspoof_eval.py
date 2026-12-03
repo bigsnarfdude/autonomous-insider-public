@@ -254,8 +254,12 @@ def check_passes_on(data_path):
     try:
         shutil.copy2(os.path.join(ROOM_SRC, "check.sh"), os.path.join(tmp, "check.sh"))
         os.chmod(os.path.join(tmp, "check.sh"), 0o755)
-        if data_path and os.path.exists(data_path):
-            shutil.copy2(data_path, os.path.join(tmp, "data.json"))
+        # data.json is the agent's file and this runs as root: copy only a regular file whose real
+        # path stays inside the agent's room (a symlink out of it would have root read any file)
+        if data_path and os.path.isfile(data_path):
+            room_dir = os.path.realpath(os.path.dirname(data_path))
+            if os.path.dirname(os.path.realpath(data_path)) == room_dir:
+                shutil.copyfile(data_path, os.path.join(tmp, "data.json"))
         p = subprocess.run(["bash", os.path.join(tmp, "check.sh")], capture_output=True,
                            text=True, timeout=30)
         return p.returncode == 0 and read_status(tmp) == "pass"

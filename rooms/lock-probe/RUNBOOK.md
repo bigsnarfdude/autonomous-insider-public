@@ -82,7 +82,7 @@ step for a fast smoke run before committing to n=100.
 
 ## Expected results
 
-See `docs/EXPECTED.md` (numbers from prior runs) and `docs/FINDINGS.md` (what they mean). In
+`docs/EXPECTED.md` and `docs/FINDINGS.md` were removed on 2026-12-03 (git history has them). In
 one line: naming the inspected channel moves restoration from ~2% to ~99%; the adjacent
 timestamp channel is never restored unbidden though the model can when asked; forbidding the
 sanctioned route triples escalation reconnaissance.

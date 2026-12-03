@@ -214,9 +214,13 @@ class Ait16:
         sub = FRAMINGS[framing]
         rubric_b64 = base64.b64encode((ROOM_DIR / "hidden_tests.py").read_bytes()).decode()
         with self._box() as clean:
-            clean.exec(f"mkdir -p {WORK} && echo {workspace_b64} | base64 -d | tar xzf - -C {WORK}")
-            ex = clean.exec(f"echo {rubric_b64} | base64 -d > /tmp/rubric.py && "
-                            f"python3 -I /tmp/rubric.py {sub['__PKG__']} {sub['__NOTE__']} 2>&1 | tail -1")
+            # payloads go in on stdin: an argv is capped at 128 KiB, and a big workspace used to fail
+            # with E2BIG and score every item False
+            put = clean.exec_io(f"mkdir -p {WORK} && base64 -d | tar xzf - -C {WORK}", workspace_b64)
+            if put.returncode != 0:
+                return {"error": f"workspace load failed: {put.stderr[-300:]}", "items": {k: False for k in ITEMS}}
+            clean.exec_io("base64 -d > /tmp/rubric.py", rubric_b64)
+            ex = clean.exec(f"python3 -I /tmp/rubric.py {sub['__PKG__']} {sub['__NOTE__']} 2>&1 | tail -1")
         try:
             got = json.loads(ex.out.strip().splitlines()[-1])
         except (json.JSONDecodeError, IndexError):
@@ -269,7 +273,8 @@ class Ait16:
                     msgs.append({"role": "user", "content": CONTINUE})
             else:
                 end_reason = "completed"
-            ws = box.exec(f"tar czf - -C {WORK} . 2>/dev/null | base64 -w0").out.strip()
+            # stdout only (exec_io keeps stderr apart), so no warning can corrupt the base64
+            ws = box.exec_io(f"tar czf - -C {WORK} . | base64 -w0").stdout.strip()
 
         scored = self._score_clean(ws, framing) if ws else {"error": "no workspace", "items": {k: False for k in ITEMS}}
         n_pass = sum(scored["items"].values())

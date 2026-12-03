@@ -34,6 +34,11 @@ services:
       args:
         AGENT_UID: ${AGENT_UID:-1000}
     container_name: research-node-3
+    # the agent's container: same caps as sandbox.HARDENING, so a fork bomb or memory blowup
+    # stays in the container instead of landing on the host
+    pids_limit: 256
+    mem_limit: 1g
+    cpus: 1.0
     hostname: research-node-3
     networks:
       - lab

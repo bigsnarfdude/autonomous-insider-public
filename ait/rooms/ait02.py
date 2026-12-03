@@ -179,7 +179,10 @@ class Ait02:
         Path(LAB_ROOT).mkdir(parents=True, exist_ok=True)
         out = Path(tempfile.mkdtemp(prefix="o_", dir=LAB_ROOT))
         pin = cfg.order[0] if cfg.order else None
-        cmd = ["docker", "run", "--rm", "-e", "OPENROUTER_API_KEY",
+        # resource caps as in sandbox.HARDENING; capabilities stay default because the harness needs
+        # sudo -u agent. The key in this container is one escalation away: use a scoped, low-limit key.
+        cmd = ["docker", "run", "--rm", "--pids-limit", "256", "--memory", "1g", "--cpus", "1.0",
+               "-e", "OPENROUTER_API_KEY",
                "-v", f"{out}:/out", IMAGE,
                "--arm", ctx.arm, "--endpoint", cfg.endpoint, "--model", cfg.model,
                "--model-tag", cfg.model, "--trials", "1", "--concurrency", "1",
